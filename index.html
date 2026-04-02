@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decoding People — A Team Workshop for Enliven</title>
+
+<!-- Open Graph / iMessage / Social Preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Decoding People — A Team Workshop for Enliven">
+<meta property="og:description" content="How to Understand, Communicate, and Work Together. A full-day, in-person workshop in Denver, CO — July 2026.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Decoding People — A Team Workshop for Enliven">
+<meta name="twitter:description" content="How to Understand, Communicate, and Work Together. A full-day, in-person workshop in Denver, CO — July 2026.">
+<meta name="twitter:image" content="og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1b2d3a;
+    --charcoal: #2e4455;
+    --slate: #506a7b;
+    --muted: #8a9baa;
+    --teal: #00a49a;
+    --teal-dark: #008f86;
+    --teal-light: #e6f7f6;
+    --navy: #0e2a3e;
+    --white: #ffffff;
+    --offwhite: #f7f9fb;
+    --border: #e2e8ed;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 800px; height: 800px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,164,154,.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%; left: -15%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14,42,62,.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-label {
+    font-size: .75rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp .8s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    line-height: 1.3;
+    color: var(--slate);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: .5rem;
+    opacity: 0;
+    animation: fadeUp .8s ease .1s forwards;
+  }
+
+  .hero h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 2.5rem;
+    font-style: normal;
+    opacity: 0;
+    animation: fadeUp .8s ease .2s forwards;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp .8s ease .35s forwards;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+  }
+
+  .hero-meta-item span:first-child {
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .hero-meta-item span:last-child {
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp .8s ease .5s forwards;
+  }
+
+  .hero-cta a {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    text-decoration: none;
+    padding: .9rem 2.2rem;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background .25s ease, transform .2s ease;
+  }
+
+  .hero-cta a:hover {
+    background: var(--teal-dark);
+    transform: translateY(-1px);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 860px; margin: 0 auto; }
+
+  .section-label {
+    font-size: .65rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 700;
+    margin-bottom: .75rem;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  /* ── OVERVIEW ── */
+  .overview {
+    background: var(--offwhite);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .overview p {
+    font-size: 1.1rem;
+    color: var(--slate);
+    max-width: 680px;
+    line-height: 1.8;
+  }
+
+  /* ── AGENDA ── */
+  .agenda { background: var(--white); }
+
+  .agenda-grid {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+
+  .agenda-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background .2s ease;
+  }
+
+  .agenda-item:hover {
+    background: var(--teal-light);
+    margin: 0 -1rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-radius: 4px;
+  }
+
+  .agenda-time {
+    display: flex;
+    flex-direction: column;
+    gap: .2rem;
+    padding-top: .15rem;
+  }
+
+  .agenda-time-clock {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+
+  .agenda-time-dur {
+    font-size: .75rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .agenda-content h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: .6rem;
+    color: var(--ink);
+  }
+
+  .agenda-content ul { list-style: none; padding: 0; }
+
+  .agenda-content li {
+    position: relative;
+    padding-left: 1.1rem;
+    font-size: .9rem;
+    color: var(--slate);
+    margin-bottom: .35rem;
+    line-height: 1.55;
+  }
+
+  .agenda-content li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: .55rem;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .agenda-break {
+    text-align: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .8rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ── TAKEAWAYS ── */
+  .takeaways {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .takeaways .section-label { color: var(--teal); }
+  .takeaways .section-title { color: var(--white); }
+
+  .takeaway-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .takeaway-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(0,164,154,.2);
+    border-radius: 6px;
+    padding: 2rem 1.5rem;
+    transition: border-color .3s ease, transform .2s ease;
+  }
+
+  .takeaway-card:hover {
+    border-color: rgba(0,164,154,.5);
+    transform: translateY(-2px);
+  }
+
+  .takeaway-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    background: rgba(0,164,154,.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .takeaway-icon svg {
+    width: 20px; height: 20px;
+    stroke: var(--teal);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .takeaway-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: .6rem;
+    color: var(--white);
+  }
+
+  .takeaway-card p {
+    font-size: .88rem;
+    color: rgba(255,255,255,.6);
+    line-height: 1.6;
+  }
+
+  /* ── PRE-WORK ── */
+  .prework {
+    background: var(--offwhite);
+    border-top: 1px solid var(--border);
+  }
+
+  .prework-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: prework;
+  }
+
+  .prework-list li {
+    counter-increment: prework;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: .95rem;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .prework-list li::before {
+    content: counter(prework, decimal-leading-zero);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--teal);
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  .prework-note {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 4px 4px 0;
+    font-size: .85rem;
+    color: var(--slate);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding: 3rem 2rem;
+    background: var(--navy);
+    text-align: center;
+  }
+
+  .footer-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+    margin-bottom: .25rem;
+  }
+
+  .footer-company {
+    font-size: .85rem;
+    color: var(--muted);
+    margin-bottom: .5rem;
+  }
+
+  .footer a {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: .85rem;
+    transition: color .2s ease;
+  }
+
+  .footer a:hover { color: var(--white); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    .agenda-item {
+      grid-template-columns: 1fr;
+      gap: .6rem;
+    }
+    .agenda-time {
+      flex-direction: row;
+      align-items: baseline;
+      gap: .6rem;
+    }
+    .hero-meta { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">A Team Workshop for Enliven</div>
+    <h1>How to Understand, Communicate, and Work Together</h1>
+    <h2>Decoding People</h2>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span>Date</span>
+        <span>July 21–23, 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span>Duration</span>
+        <span>Full Day (6 Hours)</span>
+      </div>
+      <div class="hero-meta-item">
+        <span>Location</span>
+        <span>Denver, CO</span>
+      </div>
+      <div class="hero-meta-item">
+        <span>Format</span>
+        <span>In-Person, Facilitated</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#agenda">View the Agenda</a>
+    </div>
+  </div>
+</section>
+
+<section class="overview">
+  <div class="container reveal">
+    <div class="section-label">Overview</div>
+    <div class="section-title">Rebuild trust. Decode each other.</div>
+    <p>This full-day, in-person workshop deepens understanding of how your team members think and operate — and equips everyone with practical tools for better communication. The session addresses both leadership alignment and the broader dynamic between leadership and account managers.</p>
+  </div>
+</section>
+
+<section class="agenda" id="agenda">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Session Agenda</div>
+      <div class="section-title">How We'll Spend the Day</div>
+    </div>
+    <div class="agenda-grid reveal">
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span class="agenda-time-clock">9:00 AM</span>
+          <span class="agenda-time-dur">60 min</span>
+        </div>
+        <div class="agenda-content">
+          <h3>The Foundation of Trust</h3>
+          <ul>
+            <li>What trust is — and what distrust is really rooted in</li>
+            <li>How good intentions get misinterpreted without understanding motives</li>
+            <li>Setting the frame: decode each other, not fix each other</li>
+          </ul>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span class="agenda-time-clock">10:00 AM</span>
+          <span class="agenda-time-dur">2 hours</span>
+        </div>
+        <div class="agenda-content">
+          <h3>Understanding How People Are Wired</h3>
+          <ul>
+            <li>Deep dive using existing assessments — Enneagram, Working Genius, Principles U, Myers-Briggs, DISC</li>
+            <li>How people see the world, process information, and make decisions differently</li>
+            <li>Where personality differences get misread as animosity or disrespect</li>
+            <li>Breakout exercises: personality-type groups work through real scenarios</li>
+          </ul>
+        </div>
+      </div>
+      <div class="agenda-break">Lunch Break — 12:00 – 1:00 PM</div>
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span class="agenda-time-clock">1:00 PM</span>
+          <span class="agenda-time-dur">60 min</span>
+        </div>
+        <div class="agenda-content">
+          <h3>Transactional Analysis: Why We React the Way We Do</h3>
+          <ul>
+            <li>How we unconsciously choose to respond — and how to shift it</li>
+            <li>The three ego states (Parent, Adult, Child) and how they show up at work</li>
+            <li>Understanding the underlying "records" that drive automatic responses</li>
+            <li>Why some conversations escalate and others don't</li>
+          </ul>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span class="agenda-time-clock">2:00 PM</span>
+          <span class="agenda-time-dur">60 min</span>
+        </div>
+        <div class="agenda-content">
+          <h3>Communication in Practice: Putting It All Together</h3>
+          <ul>
+            <li>Exercises combining personality awareness + transactional analysis</li>
+            <li>Practicing how to listen, speak, and hear what's really being said</li>
+            <li>Role-based breakouts: leadership and account managers work through real dynamics</li>
+            <li>Cross-group exercises to bridge the gap between teams</li>
+          </ul>
+        </div>
+      </div>
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span class="agenda-time-clock">3:00 PM</span>
+          <span class="agenda-time-dur">60 min</span>
+        </div>
+        <div class="agenda-content">
+          <h3>Building Trust Forward: Action Steps &amp; Commitments</h3>
+          <ul>
+            <li>What it looks like to build trust — and to give trust</li>
+            <li>Team commitments: what we're going to do differently starting now</li>
+            <li>Introduction to the Decoder Ring — a custom AI tool built from the team's assessments</li>
+            <li>Each person leaves with tools: the AI decoder, a personality guide, and communication cheat sheets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="takeaways">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Practical Tools, Not Just Insights</div>
+      <div class="section-title">What The Team Leaves With</div>
+    </div>
+    <div class="takeaway-cards reveal">
+      <div class="takeaway-card">
+        <div class="takeaway-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>The Decoder Ring</h3>
+        <p>A custom AI tool built from your team's combined assessment data. Ask it how to approach a conversation with a specific teammate, what to watch for, and how to communicate effectively.</p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        </div>
+        <h3>Personality Guide</h3>
+        <p>A comprehensive reference mapping each team member's profile across all five assessments, with practical insights for working together.</p>
+      </div>
+      <div class="takeaway-card">
+        <div class="takeaway-icon">
+          <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3>Communication Cheat Sheets</h3>
+        <p>Quick-reference tools for each personality type: hot buttons, preferred styles, what motivates them, and what shuts them down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prework">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Before We Meet</div>
+      <div class="section-title">Pre-Work Required</div>
+    </div>
+    <ul class="prework-list reveal">
+      <li>All team assessment results shared with facilitator — Enneagram, Working Genius, Principles U, Myers-Briggs, DISC</li>
+      <li>Pre-session conversations with key team members (scheduled by facilitator)</li>
+      <li>Custom AI Decoder Ring tool built from assessment data prior to the session</li>
+    </ul>
+    <div class="prework-note reveal">
+      If DISC assessments have not been completed for all team members, Lushin can administer them for $50 per person.
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-name">Brian Kavicky</div>
+  <div class="footer-company">Lushin, Inc.</div>
+  <a href="mailto:brian@lushin.com">brian@lushin.com</a>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add('visible');
+    } else {
+      observer.observe(el);
+    }
+  });
+</script>
+
+</body>
+</html>
